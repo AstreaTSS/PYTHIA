@@ -387,14 +387,12 @@ class MessageManagement(utils.Cog):
         ]
 
         if config.messages.mode.is_thread():
-            items[-1].extend(
-                (
-                    discord.ui.TextDisplay(
-                        "-# Threads for individual links can be found at"
-                        f" {self.bot.mention_command('message-manage threads view-for')}."
-                    ),
-                )
-            )
+            items[-1].extend((
+                discord.ui.TextDisplay(
+                    "-# Threads for individual links can be found at"
+                    f" {self.bot.mention_command('message-manage threads view-for')}."
+                ),
+            ))
 
         pag = classes.ContainerPaginator(
             *items,
