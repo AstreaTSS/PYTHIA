@@ -1101,14 +1101,12 @@ class BulletManagement(utils.Cog):
                 )
 
                 if entry.aliases:
-                    await models.TruthBulletAlias.bulk_create(
-                        [
-                            models.TruthBulletAlias(
-                                bullet_id=created_bullet.id, alias=alias
-                            )
-                            for alias in entry.aliases
-                        ]
-                    )
+                    await models.TruthBulletAlias.bulk_create([
+                        models.TruthBulletAlias(
+                            bullet_id=created_bullet.id, alias=alias
+                        )
+                        for alias in entry.aliases
+                    ])
 
         await ctx.respond(
             view=utils.make_view(
