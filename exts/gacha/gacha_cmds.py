@@ -256,7 +256,10 @@ class GachaCommands(utils.Cog):
             Prefetch("items", models.ItemToPlayer.filter().prefetch_related("item"))
         )
         if player is None:
-            if not ctx.author.get_role(config.player_role):
+            if (
+                not ctx.author.get_role(config.player_role)
+                and config.player_role != ctx.guild_id
+            ):
                 raise utils.BadArgument("You have no data for gacha.")
             player = await models.GachaPlayer.create(
                 guild_id=ctx.guild_id, user_id=ctx.author.id
@@ -314,7 +317,10 @@ class GachaCommands(utils.Cog):
                 guild_id=ctx.guild_id, user_id=ctx.author.id
             )
             if player is None:
-                if not ctx.author.get_role(config.player_role):
+                if (
+                    not ctx.author.get_role(config.player_role)
+                    and config.player_role != ctx.guild_id
+                ):
                     raise utils.BadArgument("You have no data for gacha.")
                 player = await models.GachaPlayer.create(
                     guild_id=ctx.guild_id, user_id=ctx.author.id
@@ -329,7 +335,10 @@ class GachaCommands(utils.Cog):
                 guild_id=ctx.guild_id, user_id=recipient.id
             )
             if recipient_player is None:
-                if not recipient.get_role(config.player_role):
+                if (
+                    not recipient.get_role(config.player_role)
+                    and config.player_role != ctx.guild_id
+                ):
                     raise utils.BadArgument("The recipient has no data for gacha.")
                 recipient_player = await models.GachaPlayer.create(
                     guild_id=ctx.guild_id, user_id=recipient.id

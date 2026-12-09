@@ -62,7 +62,10 @@ class ItemsCommands(utils.Cog):
         if not config.player_role or not config.items.enabled:
             raise utils.CustomCheckFailure("Items are not enabled in this server.")
 
-        if not ctx.author.get_role(config.player_role):
+        if (
+            not ctx.author.get_role(config.player_role)
+            and config.player_role != ctx.guild_id
+        ):
             player_role = await ctx.guild.get_or_fetch(discord.Role, config.player_role)
             player_role_name = player_role.name if player_role else "Player"
             raise utils.CustomCheckFailure(
@@ -123,7 +126,10 @@ class ItemsCommands(utils.Cog):
         if not config.player_role or not config.items.enabled:
             raise utils.CustomCheckFailure("Items are not enabled in this server.")
 
-        if not ctx.author.get_role(config.player_role):
+        if (
+            not ctx.author.get_role(config.player_role)
+            and config.player_role != ctx.guild_id
+        ):
             player_role = await ctx.guild.get_or_fetch(discord.Role, config.player_role)
             player_role_name = player_role.name if player_role else "Player"
             raise utils.CustomCheckFailure(

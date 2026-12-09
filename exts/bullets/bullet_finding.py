@@ -24,7 +24,10 @@ from . import bullet_common
 async def player_check(ctx: utils.THIASlashContext) -> bool:
     config = await ctx.fetch_config(include={"bullets": True, "names": True})
 
-    if not config.player_role or not ctx.author.get_role(config.player_role):
+    if not config.player_role or (
+        not ctx.author.get_role(config.player_role)
+        and config.player_role != ctx.guild_id
+    ):
         raise utils.CustomCheckFailure("Cannot investigate without the Player role.")
 
     return True
@@ -69,7 +72,10 @@ class BulletFinding(utils.Cog):
         if (
             not config.bullets.bullets_enabled
             or not config.player_role
-            or not message.author.get_role(config.player_role)
+            or (
+                not message.author.get_role(config.player_role)
+                and config.player_role != message.guild.id
+            )
             or config.bullets.investigation_type != models.InvestigationType.DEFAULT
         ):
             if (
