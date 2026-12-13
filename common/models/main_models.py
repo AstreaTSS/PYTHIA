@@ -521,17 +521,19 @@ class GuildConfig(Model):
             # the normal relational attributes are properties
             # we need to change the underlying attribute instead, hence the _ prefix
             if entry == "names" and not getattr(self, "names", True):
-                self._names = await Names.create(guild_id=self.guild_id)
+                self._names = await Names.get_or_create(guild_id=self.guild_id)
             if entry == "bullets" and not getattr(self, "bullets", True):
-                self._bullets = await BulletConfig.create(guild_id=self.guild_id)
+                self._bullets = await BulletConfig.get_or_create(guild_id=self.guild_id)
             if entry == "gacha" and not getattr(self, "gacha", True):
-                self._gacha = await GachaConfig.create(guild_id=self.guild_id)
+                self._gacha = await GachaConfig.get_or_create(guild_id=self.guild_id)
             if entry == "messages" and not getattr(self, "messages", True):
-                self._messages = await MessageConfig.create(guild_id=self.guild_id)
+                self._messages = await MessageConfig.get_or_create(
+                    guild_id=self.guild_id
+                )
             if entry == "dice" and not getattr(self, "dice", True):
-                self._dice = await DiceConfig.create(guild_id=self.guild_id)
+                self._dice = await DiceConfig.get_or_create(guild_id=self.guild_id)
             if entry == "items" and not getattr(self, "items", True):
-                self._items = await ItemsConfig.create(guild_id=self.guild_id)
+                self._items = await ItemsConfig.get_or_create(guild_id=self.guild_id)
 
         return self
 
