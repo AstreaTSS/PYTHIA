@@ -119,15 +119,13 @@ class GachaRarities(Model):
 
     def roll_rarity(self) -> Rarity:
         accumlated_odds = tuple(
-            accumulate(
-                (
-                    self.common_odds,
-                    self.uncommon_odds,
-                    self.rare_odds,
-                    self.epic_odds,
-                    self.legendary_odds,
-                )
-            )
+            accumulate((
+                self.common_odds,
+                self.uncommon_odds,
+                self.rare_odds,
+                self.epic_odds,
+                self.legendary_odds,
+            ))
         )
 
         random_value = random.random()  # noqa: S311
