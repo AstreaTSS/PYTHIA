@@ -60,7 +60,7 @@ async def gacha_roll_actual(
                 f" {config.gacha.currency_cost}"
                 f" {config.names.currency_name(config.gacha.currency_cost)} to do"
                 f" so, but you have {player.currency_amount if player else 0}"
-                f" {config.names.currency_name(config.gacha.currency_cost)}."
+                f" {config.names.currency_name(player.currency_amount if player else 0)}."
             )
 
         item_ids = {entry.item_id for entry in player.items}
