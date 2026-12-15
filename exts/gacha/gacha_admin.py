@@ -637,8 +637,12 @@ class GachaManagement(utils.Cog):
         members: list[int] = []
 
         if (
-            "COMMUNITY" in ctx.guild.features
-            or "ENABLED_MODERATION_EXPERIENCE_FOR_NON_COMMUNITY" in ctx.guild.features
+            config.player_role != ctx.guild_id
+            and (
+                "COMMUNITY" in ctx.guild.features
+                or "ENABLED_MODERATION_EXPERIENCE_FOR_NON_COMMUNITY"
+                in ctx.guild.features
+            )
         ) and ctx.app_permissions.is_superset(discord.Permissions(manage_guild=True)):
             # fast path - can use an undocumented endpoint
             retry = 0
