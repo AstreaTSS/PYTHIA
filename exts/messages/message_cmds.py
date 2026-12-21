@@ -126,14 +126,12 @@ class MessageModal(discord.ui.DesignerModal):
                         )
                     )
 
-            container.add_gallery(
-                *(
-                    discord.MediaGalleryItem(
-                        a.url, description=a.description, spoiler=a.spoiler
-                    )
-                    for a in attachment_metadata
+            container.add_gallery(*(
+                discord.MediaGalleryItem(
+                    a.url, description=a.description, spoiler=a.spoiler
                 )
-            )
+                for a in attachment_metadata
+            ))
         return container, files
 
     @staticmethod
