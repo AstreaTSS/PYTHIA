@@ -4,7 +4,7 @@ tortoise-orm[asyncpg]==1.1.9
 pydantic==2.14.4
 aiodns==4.0.4
 humanize==4.17.0
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 sentry-sdk==2.75.0
 apollo-d20[numpy]==1.2.1
 meteorjson[orjson]==3.13.0; implementation_name == "cpython"
